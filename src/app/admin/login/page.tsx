@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import Image from 'next/image'
 import { 
   EyeIcon, 
@@ -9,8 +10,10 @@ import {
   ArrowRightIcon,
   ShieldCheckIcon,
   LockClosedIcon,
-  CheckCircleIcon
+  CheckCircleIcon,
+  CreditCardIcon,
 } from '@heroicons/react/24/outline'
+import { ShieldCheckIcon as ShieldCheckIconSolid, CreditCardIcon as CreditCardIconSolid, CheckCircleIcon as CheckCircleIconSolid } from '@heroicons/react/24/solid'
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('')
@@ -38,6 +41,7 @@ export default function AdminLoginPage() {
       // Store mock auth state
       localStorage.setItem('admin_authenticated', 'true')
       localStorage.setItem('admin_email', email)
+      localStorage.setItem('admin_name', 'SocialPay')
       router.push('/admin/dashboard')
     }, 1000)
   }
@@ -52,89 +56,92 @@ export default function AdminLoginPage() {
           <div className="absolute -bottom-8 left-1/2 w-64 h-64 bg-brand-green-300/10 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
         </div>
       </div>
-
       {/* Centered Login Container */}
       <div className="relative z-10 flex min-h-screen items-center justify-center p-4">
         <div className="w-full max-w-md">
-          {/* Logo and Title */}
+          {/* Logo */}
           <div className="text-center mb-8">
             <h1 className="text-2xl font-bold text-gray-900 mb-2">
-              Admin Portal -{' '}
+              Welcome to{' '}
               <span className="bg-gradient-to-r from-brand-green-600 to-brand-gold-500 bg-clip-text text-transparent">
                 Social Pay
               </span>
             </h1>
             <p className="text-gray-600 text-sm">
-              Platform administration and management
+              Admin Portal - Secure platform administration
             </p>
           </div>
-
           {/* Form Container */}
           <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 p-6">
             <div className="text-center mb-6">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-brand-green-500 to-brand-gold-400 rounded-2xl mb-4">
-                <LockClosedIcon className="w-8 h-8 text-white" />
-              </div>
+              <Link href="/admin/login" className="inline-block">
+                <Image
+                  src="/logo.png"
+                  alt="Social Pay Logo"
+                  width={200}
+                  height={10}
+                  className="object-contain mx-auto mb-4 cursor-pointer hover:opacity-80 transition-opacity"
+                  priority
+                />
+              </Link>
               <h2 className="text-xl font-bold text-gray-900 mb-1">
-                Admin Sign In
+                Welcome Back
               </h2>
               <p className="text-gray-600 text-sm">
-                Enter your admin credentials to continue
+                Sign in with your admin credentials
               </p>
             </div>
-
             {error && (
               <div className="mb-4 p-3 bg-red-50/80 backdrop-blur-sm border border-red-200/60 rounded-xl">
                 <p className="text-red-600 text-sm font-medium text-center">{error}</p>
               </div>
             )}
-
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Email Address
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-white/60 backdrop-blur-sm border border-gray-200/60 rounded-xl focus:ring-2 focus:ring-brand-green-500 focus:border-transparent transition-all duration-200 placeholder-gray-400 text-sm"
-                  placeholder="admin@socialpay.et"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Password
-                </label>
-                <div className="relative">
+            <form onSubmit={handleLogin} className="space-y-4" noValidate>
+              <div className="space-y-3">
+                <div className="group">
+                  <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    Email Address
+                  </label>
                   <input
-                    id="password"
-                    name="password"
-                    type={showPassword ? "text" : "password"}
+                    id="email"
+                    name="email"
+                    type="email"
                     required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-white/60 backdrop-blur-sm border border-gray-200/60 rounded-xl focus:ring-2 focus:ring-brand-green-500 focus:border-transparent transition-all duration-200 placeholder-gray-400 text-sm pr-10"
-                    placeholder="Your password"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-white/60 backdrop-blur-sm border border-gray-200/60 rounded-xl focus:ring-2 focus:ring-brand-green-500 focus:border-transparent transition-all duration-200 placeholder-gray-400 text-sm"
+                    placeholder="admin@socialpay.et"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
-                  >
-                    {showPassword ? (
-                      <EyeSlashIcon className="h-5 w-5" />
-                    ) : (
-                      <EyeIcon className="h-5 w-5" />
-                    )}
-                  </button>
+                </div>
+                <div className="group">
+                  <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-1.5">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="password"
+                      name="password"
+                      type={showPassword ? "text" : "password"}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full px-3 py-2.5 bg-white/60 backdrop-blur-sm border border-gray-200/60 rounded-xl focus:ring-2 focus:ring-brand-green-500 focus:border-transparent transition-all duration-200 placeholder-gray-400 text-sm pr-10"
+                      placeholder="Your password"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+                    >
+                      {showPassword ? (
+                        <EyeSlashIcon className="h-5 w-5" />
+                      ) : (
+                        <EyeIcon className="h-5 w-5" />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
-
               <button
                 type="submit"
                 disabled={isLoading || !email || !password}
@@ -153,23 +160,22 @@ export default function AdminLoginPage() {
                 )}
               </button>
             </form>
-
-            {/* Features Section */}
-            <div className="mt-6 space-y-4">
-              <div className="flex justify-center space-x-6 text-center">
-                {[
-                  { icon: ShieldCheckIcon, text: 'Secure' },
-                  { icon: LockClosedIcon, text: 'Protected' },
-                  { icon: CheckCircleIcon, text: 'Verified' }
-                ].map((feature, index) => (
-                  <div key={index} className="flex flex-col items-center">
-                    <div className="w-8 h-8 bg-gradient-to-r from-brand-green-500 to-brand-gold-400 rounded-lg flex items-center justify-center mb-1">
-                      <feature.icon className="w-4 h-4 text-white" />
-                    </div>
-                    <span className="text-xs text-gray-600 font-medium">{feature.text}</span>
+          </div>
+          {/* Features Section */}
+          <div className="mt-6 space-y-4">
+            <div className="flex justify-center space-x-6 text-center">
+              {[
+                { icon: ShieldCheckIconSolid, text: 'Secure' },
+                { icon: CreditCardIconSolid, text: 'Fast' },
+                { icon: CheckCircleIconSolid, text: 'Trusted' }
+              ].map((feature, index) => (
+                <div key={index} className="flex flex-col items-center">
+                  <div className="w-8 h-8 bg-gradient-to-r from-brand-green-500 to-brand-gold-400 rounded-lg flex items-center justify-center mb-1">
+                    <feature.icon className="w-4 h-4 text-white" />
                   </div>
-                ))}
-              </div>
+                  <span className="text-xs text-gray-600 font-medium">{feature.text}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -177,4 +183,3 @@ export default function AdminLoginPage() {
     </div>
   )
 }
-

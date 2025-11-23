@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import {
@@ -99,16 +100,7 @@ const menuItems = [
     children: [
       { name: 'General Settings', href: '/admin/settings/general' },
       { name: 'Payment Gateways', href: '/admin/settings/gateways' },
-      { name: 'System Health', href: '/admin/settings/health' },
-    ],
-  },
-  {
-    name: 'Activity & Logs',
-    icon: ClipboardDocumentListIcon,
-    children: [
-      { name: 'Activity Log', href: '/admin/logs/activity' },
-      { name: 'Audit Trail', href: '/admin/logs/audit' },
-      { name: 'Security Logs', href: '/admin/logs/security' },
+      // { name: 'System Health', href: '/admin/settings/health' },
     ],
   },
 ]
@@ -134,13 +126,20 @@ export function Sidebar({ onClose }: SidebarProps) {
   return (
     <div className="flex h-full w-64 flex-col bg-gradient-to-b from-white via-gray-50 to-white shadow-xl border-r border-gray-100">
       {/* Logo Section */}
-      <div className="flex h-20 items-center px-6 border-b border-gray-100 bg-gradient-to-r from-brand-green-50 to-brand-gold-50">
-        <Link href="/admin/dashboard" className="flex items-center group" onClick={handleLinkClick}>
-          <div className="relative">
-            <div className="text-xl font-bold bg-gradient-to-r from-brand-green-600 to-brand-gold-500 bg-clip-text text-transparent">
-              Admin Portal
-            </div>
-            <div className="text-xs text-gray-500">Social Pay</div>
+      <div className="flex flex-col items-center justify-center h-24 px-6 border-b border-gray-100 bg-gradient-to-r from-brand-green-50 to-brand-gold-50">
+        <Link href="/admin/dashboard" className="flex flex-col items-center group" onClick={handleLinkClick}>
+          <div className="relative mb-2">
+            <Image 
+              src="/logo.png" 
+              alt="Social Pay" 
+              width={160} 
+              height={32} 
+              className="transition-transform duration-200 group-hover:scale-105" 
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-brand-green-500/10 to-brand-gold-500/10 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+          </div>
+          <div className="text-xs font-semibold text-gray-600">
+            Admin Portal
           </div>
         </Link>
       </div>
@@ -231,7 +230,7 @@ export function Sidebar({ onClose }: SidebarProps) {
       {/* Footer */}
       <div className="border-t border-gray-100 bg-gradient-to-r from-gray-50 to-white p-4">
         <div className="text-center">
-          <p className="text-xs text-gray-500 font-medium">Admin Dashboard v1.0</p>
+          <p className="text-xs text-gray-500 font-medium">Admin Portal</p>
           <p className="text-xs text-gray-400 mt-1">Social Pay Platform</p>
         </div>
       </div>
